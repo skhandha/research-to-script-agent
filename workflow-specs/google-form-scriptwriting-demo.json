@@ -1,0 +1,111 @@
+{
+  "workflow": "Google Form Scriptwriting - Demo",
+  "platform": "Make.com",
+  "sequence": [
+    {
+      "id": 1,
+      "module": "google-forms:watchResponses",
+      "configuration_fields": [
+        "formId",
+        "limit"
+      ],
+      "branches": []
+    },
+    {
+      "id": 3,
+      "module": "perplexity-ai:createAChatCompletion",
+      "configuration_fields": [
+        "messages",
+        "model",
+        "web_search_options"
+      ],
+      "branches": []
+    },
+    {
+      "id": 4,
+      "module": "openai-gpt-3:CreateCompletion",
+      "configuration_fields": [
+        "messages",
+        "model",
+        "n_completions",
+        "response_format",
+        "select",
+        "temperature",
+        "top_p"
+      ],
+      "branches": []
+    },
+    {
+      "id": 10,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 2,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 5,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 6,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 7,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 8,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 9,
+      "module": "airtable:ActionCreateRecord",
+      "configuration_fields": [
+        "base",
+        "record",
+        "table",
+        "typecast",
+        "useColumnId"
+      ],
+      "branches": []
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "workflow": "RSS Scriptwriting 1/2 - Demo",
+  "platform": "Make.com",
+  "sequence": [
+    {
+      "id": 2,
+      "module": "rss:TriggerNewArticle",
+      "configuration_fields": [
+        "gzip",
+        "include",
+        "maxResults",
+        "password",
+        "url",
+        "username"
+      ],
+      "branches": []
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "configuration_fields": [
+        "authPass",
+        "authUser",
+        "bodyType",
+        "ca",
+        "followAllRedirects",
+        "followRedirect",
+        "gzip",
+        "handleErrors",
+        "headers",
+        "method",
+        "parseResponse",
+        "qs",
+        "rejectUnauthorized",
+        "serializeUrl",
+        "shareCookies",
+        "timeout",
+        "url",
+        "useMtls",
+        "useNewZLibDeCompress",
+        "useQuerystring"
+      ],
+      "branches": []
+    },
+    {
+      "id": 4,
+      "module": "regexp:HTMLToText",
+      "configuration_fields": [
+        "html",
+        "newline",
+        "uppercaseHeadings"
+      ],
+      "branches": []
+    },
+    {
+      "id": 5,
+      "module": "builtin:BasicRouter",
+      "configuration_fields": [
+        "else"
+      ],
+      "branches": [
+        [
+          {
+            "id": 6,
+            "module": "perplexity-ai:createAChatCompletion",
+            "configuration_fields": [
+              "messages",
+              "model",
+              "web_search_options"
+            ],
+            "branches": []
+          },
+          {
+            "id": 8,
+            "module": "openai-gpt-3:CreateCompletion",
+            "configuration_fields": [
+              "messages",
+              "model",
+              "n_completions",
+              "response_format",
+              "select",
+              "temperature",
+              "top_p"
+            ],
+            "branches": []
+          },
+          {
+            "id": 10,
+            "module": "openai-gpt-3:messageAssistantAdvanced",
+            "configuration_fields": [
+              "assistantId",
+              "message",
+              "role"
+            ],
+            "branches": []
+          },
+          {
+            "id": 12,
+            "module": "openai-gpt-3:messageAssistantAdvanced",
+            "configuration_fields": [
+              "assistantId",
+              "message",
+              "role"
+            ],
+            "branches": []
+          },
+          {
+            "id": 13,
+            "module": "airtable:ActionCreateRecord",
+            "configuration_fields": [
+              "base",
+              "record",
+              "table",
+              "typecast",
+              "useColumnId"
+            ],
+            "branches": []
+          }
+        ],
+        [
+          {
+            "id": 7,
+            "module": "perplexity-ai:createAChatCompletion",
+            "configuration_fields": [
+              "messages",
+              "model",
+              "web_search_options"
+            ],
+            "branches": []
+          },
+          {
+            "id": 9,
+            "module": "openai-gpt-3:messageAssistantAdvanced",
+            "configuration_fields": [
+              "assistantId",
+              "message",
+              "role"
+            ],
+            "branches": []
+          },
+          {
+            "id": 11,
+            "module": "openai-gpt-3:messageAssistantAdvanced",
+            "configuration_fields": [
+              "assistantId",
+              "message",
+              "role"
+            ],
+            "branches": []
+          },
+          {
+            "id": 14,
+            "module": "airtable:ActionCreateRecord",
+            "configuration_fields": [
+              "base",
+              "record",
+              "table",
+              "typecast",
+              "useColumnId"
+            ],
+            "branches": []
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "name": "RSS Scriptwriter 2/2 - Demo",
+  "flow": [
+    {
+      "id": 1,
+      "module": "airtable:TriggerWatchRecords",
+      "version": 3,
+      "parameters": {
+        "base": "REPLACE_WITH_BASE",
+        "view": "",
+        "table": "REPLACE_WITH_TABLE",
+        "config": {
+          "labelField": "REPLACE_WITH_LABELFIELD",
+          "triggerField": "REPLACE_WITH_TRIGGERFIELD"
+        },
+        "formula": "",
+        "maxRecords": 10,
+        "useColumnId": false
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "role": "user",
+        "message": "{{1.Overview}}",
+        "assistantId": "REPLACE_WITH_ASSISTANTID"
+      },
+      "filter": {
+        "name": "REPLACE_WITH_NAME",
+        "conditions": [
+          [
+            {
+              "a": "{{1.`Create Script?`}}",
+              "b": "REPLACE_WITH_B",
+              "o": "REPLACE_WITH_O"
+            }
+          ]
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "role": "user",
+        "message": "{{1.Overview}}",
+        "assistantId": "REPLACE_WITH_ASSISTANTID"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "role": "user",
+        "message": "{{1.Overview}}",
+        "assistantId": "REPLACE_WITH_ASSISTANTID"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "role": "user",
+        "message": "{{1.Overview}}",
+        "assistantId": "REPLACE_WITH_ASSISTANTID"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "airtable:ActionCreateRecord",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "base": "REPLACE_WITH_BASE",
+        "table": "REPLACE_WITH_TABLE",
+        "record": {
+          "fldGookpZjqo9qyZ4": "{{3.result}}",
+          "fldHwMws0y7h9AKGi": "{{1.`One Liner`}}",
+          "fldMMlGNAVRYJHlHa": "{{4.result}}",
+          "fldNNy8ap8WtvwSWH": "{{5.result}}",
+          "fldO97k9kLZr4ORTI": "{{2.result}}"
+        },
+        "typecast": false,
+        "useColumnId": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    }
+  }
+}

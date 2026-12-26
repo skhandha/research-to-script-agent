@@ -1,0 +1,72 @@
+{
+  "workflow": "RSS Scriptwriter 2/2 - Demo",
+  "platform": "Make.com",
+  "sequence": [
+    {
+      "id": 1,
+      "module": "airtable:TriggerWatchRecords",
+      "configuration_fields": [
+        "base",
+        "config",
+        "formula",
+        "maxRecords",
+        "table",
+        "useColumnId",
+        "view"
+      ],
+      "branches": []
+    },
+    {
+      "id": 2,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 3,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 4,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 5,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 6,
+      "module": "airtable:ActionCreateRecord",
+      "configuration_fields": [
+        "base",
+        "record",
+        "table",
+        "typecast",
+        "useColumnId"
+      ],
+      "branches": []
+    }
+  ]
+}
